@@ -1,0 +1,18 @@
+가상 Arduino Mega 2560 시뮬레이터 v2 (복사-붙여넣기 전용 블록).
+같은 모델 안의 Arduino 블록(Digital Output, PWM, Servo, Serial Transmit 등)을 자동으로 찾아 보드/모듈 화면에 표시하고,
+입력 블록(Ultrasonic, Analog/Digital Input, 센서류)의 출력은 화면의 슬라이더/버튼/조이스틱 값으로 대체합니다.
+Normal 시뮬레이션 모드 전용. 실제 보드로 빌드할 때는 이 블록을 주석 처리(Ctrl+Shift+X)하세요.
+
+[v2] Modules 에 이름=핀,핀,... 만 적으면 Simulink 블록이 없는 Arduino 모듈(조이스틱, 로터리 엔코더, 키패드, 센서 보드, 모터 드라이버 ...)이
+화면에 실물 모양으로 나타나고 마우스로 조작할 수 있습니다.  예)  joystick=A8,A9   (X=A8, Y=A9, 선택: ,22 = SW 핀)
+핀 표기: A8 / D22 / 22 / SDA ... , 건너뛸 핀은 -  (전체 모듈 목록과 호출 코드: VirtualArduinoMega 폴더의 README.md)
+[v2] 실행하면 이 블록이 복사된 모델의 Scope 블록 개수를 Serial monitor 창에 표시하고, 목록에서 Scope 를 클릭하면
+실제 Scope 블록처럼 실시간 파형과 수치 창이 열립니다.
+
+기존 Modules 문법 (모듈은 ; 로 구분, 숫자 목록은 쉼표):
+FND seg=a,b,c,d,e,f,g[,dp] dig=왼쪽,...,오른쪽 [type=cc|ca] [segpol=high|low] [digpol=high|low]
+LED pin=13 [color=r|g|b|y|w] | RGB r=9 g=10 b=11 [type=ca] | MOTOR pwm=5 in1=6 in2=7 (또는 dir=6)
+STEPPER pins=8,9,10,11 [steps=200] | BUZZER pin=8 | RELAY pin=7 [active=low]
+LCD rs=12 en=11 d4=5 d5=4 d6=3 d7=2 [rows=2 cols=16] | MATRIX rows=.. cols=.. [rowpol=high colpol=low]
+SR595 data=2 clk=3 latch=4 [n=1]
+(서보, HC-SR04, 나머지 출력 핀 LED는 자동 표시됩니다)
